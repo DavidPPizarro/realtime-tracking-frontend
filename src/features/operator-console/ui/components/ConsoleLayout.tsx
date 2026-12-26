@@ -1,4 +1,5 @@
 import { MapView } from "../../../../shared/ui/MapView";
+import { LiveEvents } from "./LiveEvents";
 import { SessionHeader } from "./SessionHeader";
 import { SessionList } from "./SessionList";
 import { SessionProgress } from "./SessionProgress";
@@ -15,7 +16,14 @@ export function ConsoleLayout() {
                 </div>
                 <SessionStats />
             </section>
-            <aside className="w-full rounded-xl bg-surface p-4 lg:w-80"><SessionProgress /></aside>
+            <div className="flex w-full flex-col gap-4 lg:w-80">
+                <aside className="rounded-xl bg-surface p-4">
+                    <SessionProgress />
+                </aside>
+                <aside className="rounded-xl bg-surface p-4">
+                    <LiveEvents />
+                </aside>
+            </div>
         </div>
     )
 

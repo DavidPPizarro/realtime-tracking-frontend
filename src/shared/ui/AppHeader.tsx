@@ -1,5 +1,7 @@
 //import type { ReactNode } from "react";
 
+import { StatusPill } from "./StatusPill";
+
 // type AppHeaderProps = {
 //     title: string
 //     subtitle?: string
@@ -14,7 +16,7 @@ export function AppHeader() {
                 <span className="text-base font-bold">Tracking</span>
                 <span className="text-sm text-muted">Consola del operador</span>
             </div>
-            <div>Algo se coloca aquí</div>
+            <StatusPill label="Motor conectado 127.0.0.1:3000" tone="green" />
         </header>
     )
 }
