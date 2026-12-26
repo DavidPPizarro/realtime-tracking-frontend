@@ -19,7 +19,7 @@ export function SessionProgress() {
             </div>
             {
                 points.map((point) => (
-                    <div className="flex min-h-12 items-center justify-between border-t border-line gap-3">
+                    <div key={point.id} className="flex min-h-12 items-center justify-between border-t border-line gap-3">
                         <div className="flex items-center gap-2">
                             <div className={`flex size-6.5 items-center justify-center font-bold rounded-full text-sm 
                                 ${
