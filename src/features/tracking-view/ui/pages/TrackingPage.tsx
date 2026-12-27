@@ -5,13 +5,14 @@ import { TrackingProgress } from "../components/TrackingProgress";
 import { trackingStates } from "../tracking-view.mocks";
 import { TrackingInvalid } from "../components/TrackingInvalid";
 import { LockKeyhole } from "lucide-react";
+import { TrackingSummary } from "../components/TrackingSummary";
 
 export function TrackingPage() {
 
-    const state = trackingStates.offline
+    const state = trackingStates.done
 
     const { sessionId } = useParams();
-    if ( sessionId === 'invalid') return <TrackingInvalid />
+    if (sessionId === 'invalid') return <TrackingInvalid />
     return (
         <main className="relative flex h-dvh flex-col overflow-hidden lg:flex-row-reverse">
             <div className="isolate flex-1">
@@ -24,7 +25,7 @@ export function TrackingPage() {
                     <div className="font-mono text-xs text-muted">#5A6439FF</div>
                 </header>
                 {
-                    'banner' in state && (
+                    state.banner && (
                         <p className={`absolute inset-x-4 top-18 rounded-xl px-3.5 py-2.5 text-sm font-medium shadow-md
                             lg:left-[calc(50%+12rem)] lg:right-auto lg:top-4 lg:w-max lg:max-w-md lg:-translate-x-1/2
                             ${state.banner.style}`}
@@ -41,7 +42,13 @@ export function TrackingPage() {
                     <p className="text-sm mt-1 text-muted">{state.detail}</p>
                 </div>
                 <TrackingProgress points={state.points} />
-                <p className="flex items-center mt-3 text-xs text-muted"><LockKeyhole className="mr-2" /> Cualquier persona con este enlace puede ver el recorrido.</p>
+                {
+                    state.summary ? (
+                        <TrackingSummary items={state.summary} />
+                    ) : (
+                        <p className="flex items-start gap-2 mt-3 text-xs text-muted"><LockKeyhole aria-hidden="true" className="mt-px size-3.5 shrink-0" /> Cualquier persona con este enlace puede ver el recorrido.</p>
+                    )
+                }
             </section>
         </main>
     )

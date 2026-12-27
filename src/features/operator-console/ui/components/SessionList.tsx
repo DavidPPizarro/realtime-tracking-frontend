@@ -1,4 +1,7 @@
+import { Plus } from "lucide-react"
 import { StatusPill } from "../../../../shared/ui/StatusPill"
+import { useRef } from "react"
+import { WatchSessionDialog } from "./WatchSessionDialog";
 
 const sessions = [
     {
@@ -15,6 +18,8 @@ const sessions = [
 
 
 export function SessionList() {
+    const dialogRef = useRef<HTMLDialogElement>(null);
+
     return (
         <div className="flex flex-col gap-3">
             <h2 className="text-base font-bold">Sesiones vigiladas</h2>
@@ -27,8 +32,8 @@ export function SessionList() {
                     <button
                         key={session.id}
                         className={`flex flex-col border-2 rounded-lg p-3 gap-2 text-left ${session.isSelected
-                                ? 'border-blue-600 bg-blue-50'
-                                : 'border-line '
+                            ? 'border-blue-600 bg-blue-50'
+                            : 'border-line '
                             } 
                             `}
                     >
@@ -41,7 +46,13 @@ export function SessionList() {
                 )
                 )
             }
-            <button className="min-h-11 border border-ink text-sm rounded-lg font-semibold">+ Vigilar sesión por ID</button>
+            <button onClick={() => dialogRef.current?.showModal()}
+                className="flex min-h-11 items-center justify-center gap-2 border border-ink text-sm rounded-lg font-semibold">
+                <Plus aria-hidden="true" className="size-4" />
+                Vigilar sesión por ID
+            </button>
+            <WatchSessionDialog ref={dialogRef} />
         </div>
+
     )
 }

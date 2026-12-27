@@ -1,3 +1,5 @@
+import { Check } from 'lucide-react'
+
 type PointStatus = 'done' | 'next' | 'pending';
 
 export type Point = {
@@ -39,7 +41,7 @@ export function TrackingProgress( { points }: { points: Point[] } ) {
                                 ${styles[point.status]}
                                 `}
                                 >
-                                    {point.status == 'done' ? '✓' : point.id}
+                                    {point.status == 'done' ? <Check className="size-4" strokeWidth={3} /> : point.id}
                                 </div>
                                 <div className="flex-1">
                                     <div className="text-sm font-semibold">

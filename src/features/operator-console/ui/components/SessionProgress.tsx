@@ -1,3 +1,5 @@
+import { Check } from 'lucide-react'
+
 const points = [
     { id: 1, isDone: true, time: '21:06' },
     { id: 2, isDone: true, time: '21:14' },
@@ -29,7 +31,7 @@ export function SessionProgress() {
                                 }
                                 `}
                                 >
-                                {point.isDone ? '✓' : point.id}
+                                {point.isDone ? <Check className="size-4" strokeWidth={3} /> : point.id}
                             </div>
                             <div className="flex-1">
                                 <div className="text-sm font-semibold">
