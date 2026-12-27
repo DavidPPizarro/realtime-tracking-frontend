@@ -1,12 +1,6 @@
-import { AppShell } from "../shared/ui/AppShell";
-import { ConsoleLayout } from "../features/operator-console/ui/components/ConsoleLayout";
+import { RouterProvider } from "react-router";
+import { router } from "./router";
 
 export function App() {
-  return (
-    <AppShell>
-        <ConsoleLayout/>
-    </AppShell>
-
-  )
-  
+  return <RouterProvider router={router} />
 }
