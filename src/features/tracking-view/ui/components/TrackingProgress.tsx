@@ -1,17 +1,10 @@
 type PointStatus = 'done' | 'next' | 'pending';
 
-type Point = {
+export type Point = {
     id: number;
     status: PointStatus;
     time: string
 }
-
-
-const points: Point[] = [
-    { id: 1, status: 'done', time: '21:06' },
-    { id: 2, status: 'next', time: '' },
-    { id: 3, status: 'pending', time: '' },
-]
 
 const styles: Record<PointStatus, string> = {
     done: 'bg-green-700 text-white',
@@ -24,7 +17,7 @@ const names: Record<PointStatus, string> = {
     next: 'Siguiente punto',
     pending: 'Pendiente',
 }
-export function TrackingProgress() {
+export function TrackingProgress( { points }: { points: Point[] } ) {
     const doneCount = points.filter((point) => point.status === 'done').length
     const percent = (doneCount / points.length) * 100
     return (

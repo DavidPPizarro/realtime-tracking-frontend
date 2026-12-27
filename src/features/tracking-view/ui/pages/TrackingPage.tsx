@@ -1,11 +1,17 @@
+import { useParams } from "react-router";
 import { MapView } from "../../../../shared/ui/MapView";
 import { StatusPill } from "../../../../shared/ui/StatusPill";
 import { TrackingProgress } from "../components/TrackingProgress";
 import { trackingStates } from "../tracking-view.mocks";
+import { TrackingInvalid } from "../components/TrackingInvalid";
+import { LockKeyhole } from "lucide-react";
 
 export function TrackingPage() {
 
-    const state = trackingStates.live
+    const state = trackingStates.offline
+
+    const { sessionId } = useParams();
+    if ( sessionId === 'invalid') return <TrackingInvalid />
     return (
         <main className="relative flex h-dvh flex-col overflow-hidden lg:flex-row-reverse">
             <div className="isolate flex-1">
@@ -17,6 +23,15 @@ export function TrackingPage() {
                     <h1 className="text-sm font-semibold">Seguimiento de tu recorrido</h1>
                     <div className="font-mono text-xs text-muted">#5A6439FF</div>
                 </header>
+                {
+                    'banner' in state && (
+                        <p className={`absolute inset-x-4 top-18 rounded-xl px-3.5 py-2.5 text-sm font-medium shadow-md
+                            lg:left-[calc(50%+12rem)] lg:right-auto lg:top-4 lg:w-max lg:max-w-md lg:-translate-x-1/2
+                            ${state.banner.style}`}
+                        >
+                            {state.banner.text}
+                        </p>
+                    )}
                 <div className="flex items-center justify-between gap-3 mt-4">
                     <StatusPill label={state.pill} tone={state.tone} />
                     <span className="text-muted text-sm">{state.updated}</span>
@@ -25,8 +40,8 @@ export function TrackingPage() {
                     <h2 className="text-xl font-bold">{state.headline}</h2>
                     <p className="text-sm mt-1 text-muted">{state.detail}</p>
                 </div>
-                <TrackingProgress />
-                <p className="mt-3 text-xs text-muted">🔒 Cualquier persona con este enlace puede ver el recorrido.</p>
+                <TrackingProgress points={state.points} />
+                <p className="flex items-center mt-3 text-xs text-muted"><LockKeyhole className="mr-2" /> Cualquier persona con este enlace puede ver el recorrido.</p>
             </section>
         </main>
     )
