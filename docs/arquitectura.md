@@ -13,7 +13,8 @@ Diseños de referencia: https://claude.ai/artifact/Ta44th8x3dh6Yz28cZtMgq
 | Estado del servidor | TanStack Query |
 | Tiempo real | socket.io-client (el motor usa Socket.IO, no WebSocket nativo) |
 | Mapa | Leaflet + react-leaflet |
-| Estilos | CSS Modules + variables CSS |
+| Estilos | Tailwind CSS 4 (tokens en `@theme`) |
+| Íconos | lucide-react |
 | Pruebas | Vitest 5 + Testing Library |
 | Lint | ESLint |
 
@@ -44,7 +45,7 @@ Solo `app/` puede unir adaptadores con puertos.
 ```
 src/
 ├── main.tsx                     punto de entrada (lo carga index.html)
-├── index.css                    estilos globales y reset
+├── index.css                    Tailwind, tokens (`@theme`) y estilos globales
 │
 ├── app/
 │   ├── App.tsx                  componente raíz: providers + router
@@ -65,7 +66,6 @@ src/
 │   │   ├── system/              system-clock.adapter
 │   │   └── dtos/                api-envelope.response, session.response, session.mapper
 │   ├── lib/                     funciones puras de formato (format-time)
-│   ├── styles/                  tokens.css (colores, tipografía, espaciado)
 │   └── ui/                      AppShell, Button, MapView, ProgressBar, StatusPill
 │
 └── features/
@@ -75,8 +75,6 @@ src/
     ├── operator-console/
     └── simulator/
 ```
-
-`App.tsx` y `App.css` todavía tienen la demo de la plantilla de Vite: se reemplazan al armar el router.
 
 Cada feature tiene la misma forma:
 
@@ -123,15 +121,15 @@ Un componente nace dentro de su feature. Se mueve a `shared/` recién cuando una
 - `shared/ui` no conoce el negocio: recibe textos y valores, no objetos de una feature.
 - Un componente por archivo, con export nombrado.
 - El tipo de las props se llama `<Componente>Props` y se declara en el mismo archivo.
-- El estilo y la prueba van al lado del componente:
+- El estilo se escribe con clases de Tailwind en el componente; la prueba va al lado:
 
 ```
 StatusPill.tsx
-StatusPill.module.css
 StatusPill.spec.tsx
 ```
 
-- Los colores, tipografías y espaciados salen de `shared/styles/tokens.css`; no se escriben valores sueltos.
+- Los colores y las tipografías propias se declaran en el bloque `@theme` de `src/index.css` (`ink`, `muted`, `canvas`, `surface`, `line`).
+- Las clases de Tailwind se escriben completas. Una clase armada por partes (`bg-${color}-100`) no genera estilos.
 
 ## 6. Nomenclatura
 
@@ -171,7 +169,7 @@ Dentro del código:
 | Feature | Ruta | Pantallas del diseño | Estados |
 |---------|------|----------------------|---------|
 | landing | `/` | Inicio | Con/sin motor conectado |
-| session-create | `/sessions/new`, `/sessions/created/:id` | Crear sesión, Sesión creada | Validación de puntos, error del motor |
+| session-create | `/sessions/new`, `/sessions/created` (llevará `:id` con el backend) | Crear sesión, Sesión creada | Validación de puntos, error del motor |
 | tracking-view | `/track/:sessionId` | Cliente (móvil) | Cargando, enlace inválido (404), esperando inicio, en curso, sin señal, sin conexión, finalizado |
 | operator-console | `/console` | Consola, vigilar por ID, estado vacío | Vacía, con sesiones, error 409/404 |
 | simulator | `/simulator/:sessionId` | Simulador | Corriendo, pausado, respuestas rechazadas |
@@ -314,7 +312,7 @@ Para las pruebas falta además el entorno `jsdom` y un archivo de setup que impo
 Bash (Git Bash):
 
 ```bash
-mkdir -p src/app src/shared/{config,domain,application/ports,infrastructure/{http,socket,system,dtos},lib,styles,ui}
+mkdir -p src/app src/shared/{config,domain,application/ports,infrastructure/{http,socket,system,dtos},lib,ui}
 for f in landing session-create tracking-view operator-console simulator; do
   mkdir -p src/features/$f/{domain,application/{ports,use-cases,dtos},infrastructure/dtos,ui/{pages,components,hooks}}
 done
@@ -324,7 +322,7 @@ PowerShell:
 
 ```powershell
 $shared = 'config', 'domain', 'application/ports', 'infrastructure/http', 'infrastructure/socket',
-          'infrastructure/system', 'infrastructure/dtos', 'lib', 'styles', 'ui'
+          'infrastructure/system', 'infrastructure/dtos', 'lib', 'ui'
 $features = 'landing', 'session-create', 'tracking-view', 'operator-console', 'simulator'
 $layers = 'domain', 'application/ports', 'application/use-cases', 'application/dtos',
           'infrastructure/dtos', 'ui/pages', 'ui/components', 'ui/hooks'
@@ -360,7 +358,7 @@ npm run typecheck && npm run lint && npm test && npm run build
 
 ### 17.8 Orden de trabajo sugerido
 
-1. `shared`: config, `ApiError`, cliente HTTP, tokens de estilo.
+1. `shared`: config, `ApiError`, cliente HTTP.
 2. Puertos y reglas de dominio de `tracking-view` con sus pruebas.
 3. Adaptadores HTTP y Socket.IO.
 4. Páginas de `tracking-view`, luego `session-create`, `operator-console`, `simulator` y `landing`.
