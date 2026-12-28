@@ -8,8 +8,8 @@ Diseños de referencia: https://claude.ai/artifact/Ta44th8x3dh6Yz28cZtMgq
 
 | Tema | Elección |
 |------|----------|
-| Build | Vite 8 + React 19 + TypeScript 6 |
-| Rutas | react-router |
+| Framework | Next.js 16 (App Router) + React 19 + TypeScript 6 |
+| Rutas | carpetas de `src/app` |
 | Estado del servidor | TanStack Query |
 | Tiempo real | socket.io-client (el motor usa Socket.IO, no WebSocket nativo) |
 | Mapa | Leaflet + react-leaflet |
@@ -44,19 +44,20 @@ Solo `app/` puede unir adaptadores con puertos.
 
 ```
 src/
-├── main.tsx                     punto de entrada (lo carga index.html)
 ├── index.css                    Tailwind, tokens (`@theme`) y estilos globales
 │
 ├── app/
-│   ├── App.tsx                  componente raíz: providers + router
-│   ├── router.tsx               tabla de rutas
+│   ├── layout.tsx               HTML raíz, fuentes y metadatos
+│   ├── (main)/                  grupo con header (AppShell); no aparece en la URL
+│   ├── track/[sessionId]/       seguimiento público, sin header
+│   ├── robots.ts, sitemap.ts    SEO
 │   ├── providers.tsx            QueryClient y contextos de puertos
 │   └── composition-root.ts      une adaptadores con puertos
 │
 ├── assets/                      imágenes e íconos importados por el código
 │
 ├── shared/                      lo que usan dos o más features
-│   ├── config/                  env.ts (VITE_API_URL)
+│   ├── config/                  routes, site, demo
 │   ├── domain/                  api-error, coordinate, session-id, session
 │   ├── application/
 │   │   └── ports/               session-api, live-feed, clock
@@ -159,7 +160,8 @@ Dentro del código:
 
 ## 7. Imports
 
-- Dentro de una feature: rutas relativas.
+- Dentro de una feature: rutas relativas. Fuera de ella: alias `@/`.
+- Las URL salen de `@/shared/config/routes`; no se escriben a mano.
 - Entre features: solo por su `index.ts`.
 - `shared/` nunca importa de `features/` ni de `app/`.
 - Las features nunca importan de `app/`. Los puertos les llegan por contexto: el contexto se define en la feature (o en `shared/ui`) y `app/providers.tsx` le entrega el adaptador.
@@ -169,10 +171,10 @@ Dentro del código:
 | Feature | Ruta | Pantallas del diseño | Estados |
 |---------|------|----------------------|---------|
 | landing | `/` | Inicio | Con/sin motor conectado |
-| session-create | `/sessions/new`, `/sessions/created` (llevará `:id` con el backend) | Crear sesión, Sesión creada | Validación de puntos, error del motor |
+| session-create | `/sessions/new`, `/sessions/:id` | Crear sesión, Sesión creada | Validación de puntos, error del motor |
 | tracking-view | `/track/:sessionId` | Cliente (móvil) | Cargando, enlace inválido (404), esperando inicio, en curso, sin señal, sin conexión, finalizado |
 | operator-console | `/console` | Consola, vigilar por ID, estado vacío | Vacía, con sesiones, error 409/404 |
-| simulator | `/simulator/:sessionId` | Simulador | Corriendo, pausado, respuestas rechazadas |
+| simulator | `/sessions/:id/simulator` | Simulador | Corriendo, pausado, respuestas rechazadas |
 
 ## 9. Puertos
 
@@ -225,6 +227,12 @@ Reglas del estado (viven en `domain`, son puras y se prueban sin React):
 3. **Conexión derivada**: `live` / `stale` (sin eventos hace más de N segundos) / `offline` (socket caído). Los umbrales son constantes en su propio archivo.
 4. **Progreso**: se calcula con los checkpoints completados; no hay ETA ni distancia restante porque el motor no tiene esos datos.
 
+## Renderizado y SEO
+
+- Los componentes son de servidor por defecto; `'use client'` solo en los que usan hooks, eventos o APIs del navegador.
+- El mapa se carga solo en el navegador (`shared/ui/MapView`).
+- Se indexan Inicio y Crear sesión. El resto lleva `noindex`, sobre todo `/track/:sessionId`, porque cualquiera con el enlace ve el recorrido.
+
 ## 12. Qué muestra la UI (y qué no)
 
 Solo datos que existen: última posición, precisión, hora, estado (`CREATED` / `IN_PROGRESS` / `COMPLETED`), checkpoints como "Punto N", `createdAt` / `startedAt` / `finishedAt`.
@@ -252,7 +260,7 @@ Un solo diseño con dos anchos de referencia: 1280 px (escritorio) y 390 px (mó
 3. Escribir las reglas puras en `domain` con sus pruebas.
 4. Escribir el adaptador en `infrastructure` y registrarlo en `app/composition-root.ts`.
 5. Armar la UI y exponer solo `index.ts`.
-6. Agregar la ruta en `app/router.tsx`.
+6. Sumar la URL en `shared/config/routes.ts` y agregar `app/(main)/<ruta>/page.tsx`, con sus metadatos. La página solo importa la página de la feature.
 
 ## 16. Convenciones generales
 
@@ -268,17 +276,14 @@ Node 24 y npm. Se ejecutan en la carpeta `realtime-tracking-frontend`.
 ### 17.1 Crear la base
 
 ```bash
-npm create vite@latest . -- --template react-ts
 npm install
 ```
-
-Si Vite pregunta por la carpeta no vacía, elegir "Ignore files and continue" (conserva `docs/`).
 
 ### 17.2 Dependencias
 
 ```bash
 # Ejecución
-npm install react-router @tanstack/react-query socket.io-client leaflet react-leaflet
+npm install next react react-dom @tanstack/react-query socket.io-client leaflet react-leaflet
 
 # Desarrollo
 npm install -D @types/leaflet vitest@^5 jsdom @testing-library/react @testing-library/dom @testing-library/jest-dom@^8 @testing-library/user-event
@@ -292,17 +297,17 @@ npm install -D @types/leaflet vitest@^5 jsdom @testing-library/react @testing-li
 cp .env.example .env.local
 ```
 
-Contenido: `VITE_API_URL=http://127.0.0.1:3000`. `.env.local` no se commitea.
+Contenido: `NEXT_PUBLIC_API_URL=http://127.0.0.1:3000` y `NEXT_PUBLIC_SITE_URL=http://localhost:5173`. `.env.local` no se commitea.
 
 ### 17.4 Scripts de `package.json`
 
 | Script | Comando | Para qué | Estado |
 |--------|---------|----------|--------|
-| `dev` | `vite` | Servidor de desarrollo | listo |
-| `build` | `tsc -b && vite build` | Compilación de producción | listo |
-| `preview` | `vite preview` | Probar el build | listo |
+| `dev` | `next dev -p 5173` | Servidor de desarrollo | listo |
+| `build` | `next build` | Compilación de producción | listo |
+| `start` | `next start -p 5173` | Probar el build | listo |
 | `lint` | `eslint .` | Lint | listo |
-| `typecheck` | `tsc -b` | Solo tipos | falta agregar |
+| `typecheck` | `next typegen && tsc --noEmit` | Solo tipos | listo |
 | `test` | `vitest run` | Pruebas | falta agregar y configurar |
 
 Para las pruebas falta además el entorno `jsdom` y un archivo de setup que importe `@testing-library/jest-dom/vitest`.

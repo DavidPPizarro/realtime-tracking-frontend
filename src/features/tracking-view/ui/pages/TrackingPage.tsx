@@ -1,17 +1,15 @@
-import { useParams } from "react-router";
-import { MapView } from "../../../../shared/ui/MapView";
-import { StatusPill } from "../../../../shared/ui/StatusPill";
+import { MapView } from "@/shared/ui/MapView";
+import { StatusPill } from "@/shared/ui/StatusPill";
 import { TrackingProgress } from "../components/TrackingProgress";
 import { trackingStates } from "../tracking-view.mocks";
 import { TrackingInvalid } from "../components/TrackingInvalid";
 import { LockKeyhole } from "lucide-react";
 import { TrackingSummary } from "../components/TrackingSummary";
 
-export function TrackingPage() {
+export function TrackingPage({ sessionId }: { sessionId: string }) {
 
     const state = trackingStates.done
 
-    const { sessionId } = useParams();
     if (sessionId === 'invalid') return <TrackingInvalid />
     return (
         <main className="relative flex h-dvh flex-col overflow-hidden lg:flex-row-reverse">

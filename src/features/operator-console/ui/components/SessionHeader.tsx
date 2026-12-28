@@ -1,4 +1,4 @@
-import { StatusPill } from "../../../../shared/ui/StatusPill";
+import { StatusPill } from "@/shared/ui/StatusPill";
 
 export function SessionHeader() {
     return (

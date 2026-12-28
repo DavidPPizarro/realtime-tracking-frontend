@@ -1,5 +1,5 @@
 import { Check, Copy, Lock } from "lucide-react";
-import { StatusPill } from "../../../../shared/ui/StatusPill";
+import { StatusPill } from "@/shared/ui/StatusPill";
 
 export function ShareLinkCard({ url }: { url: string }) {
     return (

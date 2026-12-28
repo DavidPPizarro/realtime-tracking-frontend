@@ -1,4 +1,4 @@
-import { MapView } from "../../../../shared/ui/MapView";
+import { MapView } from "@/shared/ui/MapView";
 import { LiveEvents } from "./LiveEvents";
 import { SessionHeader } from "./SessionHeader";
 import { SessionList } from "./SessionList";

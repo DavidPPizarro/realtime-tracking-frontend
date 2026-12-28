@@ -1,5 +1,7 @@
+"use client"
+
 import { Plus } from "lucide-react"
-import { StatusPill } from "../../../../shared/ui/StatusPill"
+import { StatusPill } from "@/shared/ui/StatusPill"
 import { useRef } from "react"
 import { WatchSessionDialog } from "./WatchSessionDialog";
 

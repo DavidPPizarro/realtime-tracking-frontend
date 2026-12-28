@@ -1,22 +1,27 @@
+"use client"
+
 import { MapPin } from "lucide-react";
-import { Link, useLocation } from "react-router";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { StatusPill } from "./StatusPill";
+import { routes } from "@/shared/config/routes";
+import { DEMO_SESSION_ID } from "@/shared/config/demo";
 
 const steps = [
-    { label: "Crear sesión", to: "/sessions/new", section: "/sessions/new" },
-    { label: "Compartir", to: "/sessions/created", section: "/sessions/created" },
-    { label: "Simular", to: "/simulator/demo", section: "/simulator" },
-    { label: "Vigilar", to: "/console", section: "/console" },
+    { label: "Crear sesión", href: routes.newSession, isActive: (path: string) => path === routes.newSession },
+    { label: "Compartir", href: routes.session(DEMO_SESSION_ID), isActive: (path: string) => path.startsWith("/sessions/") && path !== routes.newSession && !path.endsWith("/simulator") },
+    { label: "Simular", href: routes.simulator(DEMO_SESSION_ID), isActive: (path: string) => path.endsWith("/simulator") },
+    { label: "Vigilar", href: routes.console, isActive: (path: string) => path.startsWith(routes.console) },
 ]
 
 export function AppHeader() {
-    const { pathname } = useLocation()
-    const isConsole = pathname.startsWith("/console")
+    const pathname = usePathname()
+    const isConsole = pathname.startsWith(routes.console)
 
     return (
         <header className="flex min-h-16 flex-wrap items-center justify-between gap-2 border-b border-line bg-surface px-4 py-2 sm:px-6">
             <div className="flex flex-wrap items-center gap-3">
-                <Link to="/" className="flex min-h-11 items-center gap-2.5">
+                <Link href={routes.home} className="flex min-h-11 items-center gap-2.5">
                     <span aria-hidden="true" className="flex size-8 items-center justify-center rounded-[10px] bg-ink text-white">
                         <MapPin className="size-4.5" />
                     </span>
@@ -31,12 +36,12 @@ export function AppHeader() {
             </div>
             <nav aria-label="Pasos" className="flex flex-wrap gap-1">
                 {steps.map((step, index) => {
-                    const isActive = pathname.startsWith(step.section)
+                    const isActive = step.isActive(pathname)
 
                     return (
                         <Link
-                            key={step.to}
-                            to={step.to}
+                            key={step.label}
+                            href={step.href}
                             aria-current={isActive ? "page" : undefined}
                             className={`flex min-h-11 items-center gap-2 rounded-full pr-3.5 pl-2 text-sm font-semibold ${isActive ? "bg-blue-50 text-blue-700" : "text-muted hover:bg-slate-100"}`}
                         >

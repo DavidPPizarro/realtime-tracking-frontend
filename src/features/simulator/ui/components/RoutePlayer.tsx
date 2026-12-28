@@ -1,5 +1,5 @@
 import { Pause, RotateCcw } from "lucide-react";
-import { MapView } from "../../../../shared/ui/MapView";
+import { MapView } from "@/shared/ui/MapView";
 
 export function RoutePlayer() {
     return (

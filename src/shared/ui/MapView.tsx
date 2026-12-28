@@ -1,13 +1,12 @@
-import 'leaflet/dist/leaflet.css'
-import { MapContainer, TileLayer } from "react-leaflet";
+'use client'
 
-export function MapView ({ zoomControl = true }: { zoomControl?: boolean }){
-    return (
-        <MapContainer center={[10, 10]} zoom={15} zoomControl={zoomControl} className="h-full w-full">
-            <TileLayer
-                url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
-                attribution="&copy; OpenStreetMap contributors"
-            />
-        </MapContainer>
-    )
+import dynamic from 'next/dynamic'
+
+const LeafletMap = dynamic(() => import('./LeafletMap').then((module) => module.LeafletMap), {
+    ssr: false,
+    loading: () => <div className="h-full w-full bg-slate-200" />,
+})
+
+export function MapView({ zoomControl = true }: { zoomControl?: boolean }) {
+    return <LeafletMap zoomControl={zoomControl} />
 }
