@@ -1,4 +1,5 @@
 import { ArrowRight, Plus } from "lucide-react";
+import { Link } from "react-router";
 import { CheckpointCard } from "../components/CheckpointCard";
 import { AppShell } from "../../../../shared/ui/AppShell";
 import { MapView } from "../../../../shared/ui/MapView";
@@ -28,8 +29,8 @@ export function CreateSessionPage() {
                         ))}
                         <button type="button" className="flex h-12 items-center justify-center gap-2 rounded-xl border border-dashed border-slate-500 text-sm font-semibold w-full"><Plus className="size-4.5" />Agregar punto</button>
                         <div className="mt-2 flex justify-end gap-2.5">
-                            <button type="button" className="h-12 rounded-xl border border-slate-300 bg-surface px-5 text-[15px] font-semibold">Cancelar</button>
-                            <button type="button" className="flex h-12 items-center gap-2 rounded-xl bg-ink px-5 text-[15px] font-semibold text-white">Crear sesión <ArrowRight className="size-4.5" /></button>
+                            <Link to="/" className="flex h-12 items-center rounded-xl border border-slate-300 bg-surface px-5 text-[15px] font-semibold">Cancelar</Link>
+                            <Link to="/sessions/created" className="flex h-12 items-center gap-2 rounded-xl bg-ink px-5 text-[15px] font-semibold text-white">Crear sesión <ArrowRight className="size-4.5" /></Link>
                         </div>
                     </section>
                     <aside className="overflow-hidden rounded-[20px] border border-line bg-surface lg:w-104">
