@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="120" viewBox="0 0 200 120">
+<style>
+.trail{stroke-dasharray:100;animation:trail 1.8s ease-in-out infinite}
+.vehicle{offset-path:path("M28 88C68 88 56 36 100 40S140 92 172 52");offset-rotate:0deg;animation:drive 1.8s ease-in-out infinite}
+@keyframes trail{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+@keyframes drive{from{offset-distance:0%}to{offset-distance:100%}}
+@media (prefers-reduced-motion:reduce){.trail{animation:none}.vehicle{animation:none;offset-distance:55%}}
+</style>
+<path d="M28 88C68 88 56 36 100 40S140 92 172 52" fill="none" stroke="#CBD5E1" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 11"/>
+<path class="trail" d="M28 88C68 88 56 36 100 40S140 92 172 52" pathLength="100" fill="none" stroke="#1D4ED8" stroke-width="5" stroke-linecap="round"/>
+<circle cx="28" cy="88" r="7" fill="#FFFFFF" stroke="#0F172A" stroke-width="4"/>
+<path d="M172 54s-14-13-14-24a14 14 0 0128 0c0 11-14 24-14 24z" fill="#0F172A"/>
+<circle cx="172" cy="30" r="5" fill="#FFFFFF"/>
+<circle class="vehicle" r="9" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="4"/>
+</svg>
