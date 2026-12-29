@@ -8,11 +8,12 @@ import { routes } from "@/shared/config/routes";
 import { useState } from "react";
 import { CheckpointDraft, CheckpointField } from "../checkpoint-draft.types";
 import { useCreateSession } from "../hooks/useCreateSession";
+import { isValidCheckpoint } from "../../domain/checkpoint.rules";
 
 const initialDrafts = [
-    { key: 1, latitude: "10.0000", longitude: "10.0100", radius: "50" },
-    { key: 2, latitude: "10.0100", longitude: "10.0300", radius: "20" },
-    { key: 3, latitude: "10.0200", longitude: "10.0400", radius: "80" },
+    { key: 1, latitude: "-12.0464", longitude: "-77.0428", radius: "50" },
+    { key: 2, latitude: "-12.0561", longitude: "-77.0296", radius: "20" },
+    { key: 3, latitude: "-12.0633", longitude: "-77.0378", radius: "80" },
 ]
 
 function toNumber(value: string) {
@@ -23,13 +24,15 @@ export function CreateSessionPage() {
 
     const [drafts, setDrafts] = useState<CheckpointDraft[]>(initialDrafts)
     const { submit, isPending, error } = useCreateSession()
+    const checkpoints = drafts.map((draft, index) => ({
+        label: index + 1,
+        latitude: toNumber(draft.latitude),
+        longitude: toNumber(draft.longitude),
+        radiusMeters: toNumber(draft.radius),
+    }))
 
     function handleSubmit() {
-        submit(drafts.map((draft) => ({
-            latitude: toNumber(draft.latitude),
-            longitude: toNumber(draft.longitude),
-            radiusMeters: toNumber(draft.radius),
-        })))
+        submit(checkpoints)
     }
 
     function addDraft() {
@@ -96,7 +99,7 @@ export function CreateSessionPage() {
                         <span className=" text-[13px] text-muted">{drafts.length} puntos</span>
                     </div>
                     <div className="h-105">
-                        <MapView />
+                        <MapView points={checkpoints.filter(isValidCheckpoint)} />
                     </div>
                     <p className="px-5 py-4 text-[13px] text-muted">Un punto se completa cuando llega una posición con precisión de 50 m o mejor dentro de su radio.</p>
                 </aside>
