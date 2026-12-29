@@ -1,0 +1,16 @@
+import type { SessionApiPort } from "@/shared/application/ports/session-api.port";
+import type { NewCheckpoint, Session } from "@/shared/domain/session.types";
+import { postJson } from "./http-client";
+
+export class HttpSessionApiAdapter implements SessionApiPort {
+    async create(checkpoints: NewCheckpoint[]): Promise<Session> {
+        return postJson<Session>('/sessions', {
+            checkpoints: checkpoints.map(({ latitude, longitude, radiusMeters }, index) => ({
+                latitude,
+                longitude,
+                radiusMeters,
+                sequence: index + 1,
+            }))
+        })
+    }
+}

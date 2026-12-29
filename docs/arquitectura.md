@@ -51,8 +51,7 @@ src/
 │   ├── (main)/                  grupo con header (AppShell); no aparece en la URL
 │   ├── track/[sessionId]/       seguimiento público, sin header
 │   ├── robots.ts, sitemap.ts    SEO
-│   ├── providers.tsx            QueryClient y contextos de puertos
-│   └── composition-root.ts      une adaptadores con puertos
+│   └── providers.tsx            une adaptadores con puertos; QueryClient y contextos
 │
 ├── assets/                      imágenes e íconos importados por el código
 │
@@ -65,7 +64,7 @@ src/
 │   │   ├── http/                http-client, http-session-api.adapter
 │   │   ├── socket/              socket-live-feed.adapter
 │   │   ├── system/              system-clock.adapter
-│   │   └── dtos/                api-envelope.response, session.response, session.mapper
+│   │   └── dtos/                formas crudas y mappers, cuando difieren del dominio
 │   ├── lib/                     funciones puras de formato (format-time)
 │   └── ui/                      AppShell, Button, MapView, ProgressBar, StatusPill
 │
@@ -97,6 +96,11 @@ features/<feature>/
 ```
 
 Las carpetas se crean cuando hay un archivo para guardar en ellas.
+
+Para no sumar archivos sin función:
+
+- `*.response.ts` y `*.mapper.ts` se crean solo cuando la forma del backend difiere del dominio. Si coinciden, el adaptador devuelve el tipo de dominio.
+- Un caso de uso se crea solo cuando coordina varios pasos o puertos. Para una sola llamada, el hook usa las reglas de `domain` y el puerto.
 
 ## 4. Dónde va cada cosa
 
@@ -258,7 +262,7 @@ Un solo diseño con dos anchos de referencia: 1280 px (escritorio) y 390 px (mó
 1. Crear la carpeta de la feature.
 2. Definir primero los puertos en `application/ports`.
 3. Escribir las reglas puras en `domain` con sus pruebas.
-4. Escribir el adaptador en `infrastructure` y registrarlo en `app/composition-root.ts`.
+4. Escribir el adaptador en `infrastructure` y registrarlo en `app/providers.tsx`.
 5. Armar la UI y exponer solo `index.ts`.
 6. Sumar la URL en `shared/config/routes.ts` y agregar `app/(main)/<ruta>/page.tsx`, con sus metadatos. La página solo importa la página de la feature.
 
