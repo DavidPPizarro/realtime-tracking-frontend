@@ -1,10 +1,11 @@
 import { Pause, RotateCcw } from "lucide-react";
 import { MapView } from "@/shared/ui/MapView";
+import type { MapPoint } from "@/shared/ui/LeafletMap";
 
-export function RoutePlayer() {
+export function RoutePlayer({ points }: {points?:  MapPoint[]}) {
     return (
         <section className="overflow-hidden rounded-[20px] border border-line bg-surface">
-            <div className="h-105"><MapView /></div>
+            <div className="h-105"><MapView points={points} /></div>
             <div className="p-5">
                 <div className="flex justify-between text-[13px] font-semibold">
                     <div>Muestra 14 de 30</div>

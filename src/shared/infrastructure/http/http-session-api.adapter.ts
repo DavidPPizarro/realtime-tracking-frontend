@@ -1,6 +1,6 @@
 import type { SessionApiPort } from "@/shared/application/ports/session-api.port";
 import type { NewCheckpoint, Session } from "@/shared/domain/session.types";
-import { postJson } from "./http-client";
+import { getJson, postJson } from "./http-client";
 
 export class HttpSessionApiAdapter implements SessionApiPort {
     async create(checkpoints: NewCheckpoint[]): Promise<Session> {
@@ -16,5 +16,9 @@ export class HttpSessionApiAdapter implements SessionApiPort {
 
     async start(sessionId: string): Promise<Session> {
         return postJson<Session>(`/sessions/${sessionId}/start`, {})
+    }
+
+    async findById(sessionId: string): Promise<Session> {
+        return getJson<Session>(`/sessions/${sessionId}`)
     }
 }

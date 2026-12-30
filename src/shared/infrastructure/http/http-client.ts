@@ -5,12 +5,8 @@ type ApiEnvelope<Data> =
     | { success: true; data: Data }
     | { success: false; statusCode: number; code?: string; message: string | string[] }
 
-export async function postJson<Data>(path: string, body: unknown): Promise<Data> {
-    const response = await fetch(`${API_BASE_URL}${path}`, {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify(body),
-    })
+async function request<Data>(path: string, init?: RequestInit): Promise<Data> {
+    const response = await fetch(`${API_BASE_URL}${path}`, init)
 
     const envelope = (await response.json().catch(() => null)) as ApiEnvelope<Data> | null
 
@@ -22,4 +18,16 @@ export async function postJson<Data>(path: string, body: unknown): Promise<Data>
     }
 
     return envelope.data
+}
+
+export function getJson<Data>(path: string): Promise<Data> {
+    return request<Data>(path)
+}
+
+export function postJson<Data>(path: string, body: unknown): Promise<Data> {
+    return request<Data>(path, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify(body),
+    })
 }
