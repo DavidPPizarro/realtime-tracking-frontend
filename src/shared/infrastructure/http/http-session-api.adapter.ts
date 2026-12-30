@@ -13,4 +13,8 @@ export class HttpSessionApiAdapter implements SessionApiPort {
             }))
         })
     }
+
+    async start(sessionId: string): Promise<Session> {
+        return postJson<Session>(`/sessions/${sessionId}/start`, {})
+    }
 }
