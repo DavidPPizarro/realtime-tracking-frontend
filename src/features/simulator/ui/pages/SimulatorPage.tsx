@@ -13,7 +13,7 @@ export function SimulatorPage({ sessionId }: { sessionId: string }) {
 
     return (
         <div className="mx-auto w-full max-w-6xl py-3">
-            <SimulatorHeader sessionId={sessionId} />
+            <SimulatorHeader sessionId={sessionId} initialStatus={session?.status} />
             <div className="mt-4 flex flex-col gap-4 lg:flex-row lg:items-start">
                 <div className="min-w-0 lg:flex-1"><RoutePlayer points={points}/></div>
                 <aside className="flex flex-col gap-4 lg:w-80">

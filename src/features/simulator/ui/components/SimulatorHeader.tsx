@@ -2,6 +2,7 @@
 
 import { StatusPill } from "@/shared/ui/StatusPill";
 import { useStartSession } from "../hooks/useStartSession";
+import type { SessionStatus } from "@/shared/domain/session.types";
 
 const statusPills = {
     CREATED: { label: 'Esperando inicio', tone: 'slate' },
@@ -9,9 +10,9 @@ const statusPills = {
     COMPLETED: { label: 'Finalizada', tone: 'green' },
 } as const
 
-export function SimulatorHeader({ sessionId }: { sessionId: string }) {
+export function SimulatorHeader({ sessionId, initialStatus }: { sessionId: string, initialStatus?: SessionStatus }) {
 
-    const { start, status, isPending, error } = useStartSession(sessionId)
+    const { start, status, isPending, error } = useStartSession(sessionId, initialStatus)
 
     return (
         <header className="flex flex-wrap items-center justify-between gap-3">
@@ -20,7 +21,7 @@ export function SimulatorHeader({ sessionId }: { sessionId: string }) {
                 <div
                     className="mt-1 flex flex-wrap items-center gap-2.5">
                     <span className="font-mono text-[13px] text-muted">{sessionId.slice(0, 14)}…</span>
-                    <StatusPill {...statusPills[status]} />
+                    <StatusPill {...(status ? statusPills[status] : { label: 'Cargando…', tone: 'slate' as const })} />
                 </div>
             </div>
             <div className="flex flex-wrap gap-2">
