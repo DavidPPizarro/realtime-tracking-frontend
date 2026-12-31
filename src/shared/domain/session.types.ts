@@ -1,5 +1,15 @@
 export type SessionStatus = 'CREATED' | 'IN_PROGRESS' | 'COMPLETED'
 
+export type RejectionReason = 'inaccurate' | 'stale' | 'future'
+
+export type NewCheckpoint = Omit<Checkpoint, 'id' | 'sequence'>
+
+export type LocationResult = {
+    accepted: boolean
+    reason?: RejectionReason
+    completedCheckpoint?: Checkpoint
+}
+
 export type Checkpoint = {
     id: string
     latitude: number
@@ -26,4 +36,3 @@ export type Session = {
     finishedAt: number | null
 }
 
-export type NewCheckpoint = Omit<Checkpoint, 'id' | 'sequence'>

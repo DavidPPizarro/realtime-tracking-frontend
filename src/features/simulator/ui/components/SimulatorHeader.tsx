@@ -1,7 +1,6 @@
 'use client'
 
 import { StatusPill } from "@/shared/ui/StatusPill";
-import { useStartSession } from "../hooks/useStartSession";
 import type { SessionStatus } from "@/shared/domain/session.types";
 
 const statusPills = {
@@ -10,10 +9,15 @@ const statusPills = {
     COMPLETED: { label: 'Finalizada', tone: 'green' },
 } as const
 
-export function SimulatorHeader({ sessionId, initialStatus }: { sessionId: string, initialStatus?: SessionStatus }) {
+type SimulatorHeaderProps = {
+    sessionId: string
+    status?: SessionStatus
+    isPending: boolean
+    error: string | null
+    onStart: () => void
+}
 
-    const { start, status, isPending, error } = useStartSession(sessionId, initialStatus)
-
+export function SimulatorHeader({ sessionId, status, isPending, error, onStart }: SimulatorHeaderProps) {
     return (
         <header className="flex flex-wrap items-center justify-between gap-3">
             <div>
@@ -27,7 +31,7 @@ export function SimulatorHeader({ sessionId, initialStatus }: { sessionId: strin
             <div className="flex flex-wrap gap-2">
                 <button
                     type="button"
-                    onClick={start}
+                    onClick={onStart}
                     disabled={isPending || status !== 'CREATED'}
                     className="h-12 rounded-xl bg-ink px-5 text-[15px] font-semibold text-white disabled:bg-slate-200 disabled:text-slate-600"
                 >

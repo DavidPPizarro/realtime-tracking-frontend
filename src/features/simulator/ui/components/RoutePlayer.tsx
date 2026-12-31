@@ -2,7 +2,13 @@ import { Pause, RotateCcw } from "lucide-react";
 import { MapView } from "@/shared/ui/MapView";
 import type { MapPoint } from "@/shared/ui/LeafletMap";
 
-export function RoutePlayer({ points }: {points?:  MapPoint[]}) {
+type RoutePlayerProps = {
+    points?: MapPoint[]
+    canSend: boolean
+    onSend: () => void
+}
+
+export function RoutePlayer({ points, canSend, onSend }: RoutePlayerProps) {
     return (
         <section className="overflow-hidden rounded-[20px] border border-line bg-surface">
             <div className="h-105"><MapView points={points} /></div>
@@ -29,6 +35,14 @@ export function RoutePlayer({ points }: {points?:  MapPoint[]}) {
                             </button>
                         ))}
                     </div>
+                    <button
+                        type="button"
+                        onClick={onSend}
+                        disabled={!canSend}
+                        className="ml-auto flex h-12 items-center rounded-xl bg-blue-700 px-5 text-[15px] font-semibold text-white disabled:opacity-60"
+                    >
+                        Enviar posición
+                    </button>
                 </div>
                 <h2 className="mt-4.5 text-[15px] font-bold">Recorrido automático</h2>
                 <p className="mt-1 text-[13px] text-muted">Envía una posición cada pocos segundos siguiendo los puntos en orden.</p>
