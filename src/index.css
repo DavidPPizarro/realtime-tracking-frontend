@@ -14,3 +14,26 @@
 body {
   @apply bg-canvas font-sans text-ink antialiased;
 }
+
+@keyframes slide-in {
+  from { opacity: 0; transform: translateY(-8px); }
+}
+
+@keyframes pop {
+  50% { transform: scale(1.35); }
+}
+
+@keyframes breathe {
+  50% { transform: scale(1.02); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .vehicle-marker {
+    transition: transform 1.8s linear;
+  }
+
+  /* Without this the vehicle would glide across the map while zooming */
+  .leaflet-zoom-anim .vehicle-marker {
+    transition: transform 0.25s;
+  }
+}

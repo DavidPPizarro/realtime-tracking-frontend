@@ -12,7 +12,7 @@ export function Hero() {
                 <h1 className="mt-4.5 text-4xl font-bold leading-tight tracking-tight lg:text-5xl">Seguimiento en tiempo real, con puntos de control</h1>
                 <p className="mt-4.5 text-[17px] leading-relaxed text-muted">Creás una sesión, definís los puntos por donde debe pasar, y cualquiera con el enlace ve el recorrido en vivo. Cuando se completa un punto, el motor avisa por webhook firmado.</p>
                 <div className="mt-7 flex flex-wrap gap-3">
-                    <Link className="flex h-12 items-center gap-2 rounded-xl bg-ink px-5 text-[15px] font-semibold text-white" href={routes.newSession}>Probar la demo en 2 minutos<ArrowRight className="size-5" /></Link>
+                    <Link className="flex h-12 items-center gap-2 rounded-xl bg-ink px-5 text-[15px] font-semibold text-white" href={routes.demo}>Probar la demo en 2 minutos<ArrowRight className="size-5" /></Link>
                     <Link className="flex h-12 items-center rounded-xl border border-slate-300 bg-surface px-5 text-[15px] font-semibold" href={routes.console}>Abrir la consola</Link>
                 </div>
                 <p className="mt-3.5 text-[13px] text-muted">No necesitás un vehículo: la demo incluye un simulador que envía posiciones por vos.</p>

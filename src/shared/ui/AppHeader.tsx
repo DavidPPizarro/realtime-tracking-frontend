@@ -15,7 +15,8 @@ const steps = [
 
 export function AppHeader() {
     const pathname = usePathname()
-    const isConsole = pathname.startsWith(routes.console)
+    const isDemo = pathname === routes.demo || pathname === routes.demoConsole
+    const isConsole = !isDemo && pathname.startsWith(routes.console)
     const { sessionId } = useParams<{ sessionId?: string }>()
 
     return (
@@ -34,7 +35,7 @@ export function AppHeader() {
                     </>
                 )}
             </div>
-            <nav aria-label="Pasos" className="flex flex-wrap gap-1">
+            {isDemo ? <StatusPill label="Modo demo" tone="blue" /> : <nav aria-label="Pasos" className="flex flex-wrap gap-1">
                 {steps.map((step, index) => {
                     const isActive = step.isActive(pathname)
                     const href = step.href(sessionId)
@@ -65,7 +66,7 @@ export function AppHeader() {
                         </Link>
                     )
                 })}
-            </nav>
+            </nav>}
         </header>
     )
 }
